@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=NANOCORE Control Centre
+Comment=Open the NANOCORE Control Centre
+Exec=python3 ~/Documents/NANOCORE/nanocore_pi.py
+Path=~/Documents/NANOCORE
+Icon=~/Documents/NANOCORE/NanoCore.png
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupNotify=true
