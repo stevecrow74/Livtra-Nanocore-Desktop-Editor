@@ -1,6 +1,6 @@
 # NanoCore Desktop Editor
 
-NanoCore Desktop Editor is an unofficial desktop interface for the Livtra NanoCore pedal. It uses MIDI SysEx and MIDI control messages to inspect and change presets, effect parameters, and global pedal settings.
+NanoCore Linux Desktop Editor is an unofficial desktop interface for the Livtra NanoCore pedal. It uses MIDI SysEx and MIDI control messages to inspect and change presets, effect parameters, and global pedal settings.
 
 ## Requirements
 
