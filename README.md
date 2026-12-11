@@ -126,6 +126,8 @@ from the pedal, including changes made directly on the device.
 The order controls cover FX1, FX2, AMP, CAB, DEL, MOD, REV, and EQ. They require
 MIDI input and output so the editor can read the saved order and send changes.
 
+![Effect chain controls](chain.png)
+
 ## Effect parameters
 
 Open the **EFFECT PARAMETER** tab.
