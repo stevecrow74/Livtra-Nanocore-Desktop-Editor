@@ -4,20 +4,6 @@ set -euo pipefail
 APP_DIR="${HOME}/Documents/Nanocore"
 APP_LAUNCHER_DIR="${HOME}/.local/share/applications"
 
-if [[ ! -f /etc/os-release ]]; then
-    printf 'Cannot identify this Linux distribution; expected Debian or Ubuntu.\n' >&2
-    exit 1
-fi
-
-. /etc/os-release
-case "${ID:-}" in
-    debian|raspbian|ubuntu) ;;
-    *)
-        printf 'This installer supports Debian, Raspberry Pi OS, and Ubuntu (found %s).\n' "${ID:-unknown}" >&2
-        exit 1
-        ;;
-esac
-
 if ! command -v apt-get >/dev/null 2>&1; then
     printf 'apt-get is required to install the system Python and MIDI build dependencies.\n' >&2
     exit 1
