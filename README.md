@@ -2,6 +2,8 @@
 
 NanoCore Desktop Editor is an unofficial desktop interface for the Livtra NanoCore pedal. It uses MIDI SysEx and MIDI control messages to inspect and change presets, effect-chain order, effect parameters, and global pedal settings.
 
+![NanoCore pedal icon](NanoCore.png)
+
 ## Requirements
 
 - Debian, Raspberry Pi OS, or Ubuntu
@@ -66,6 +68,8 @@ The editor displays `CONNECTED` after opening the ports. It sends a periodic hea
 
 Open the **PRESETS** tab.
 
+![Presets tab](presets.png)
+
 ### Read the active preset
 
 On connection, the editor reads the active preset slot, then loads that
@@ -126,6 +130,8 @@ MIDI input and output so the editor can read the saved order and send changes.
 
 Open the **EFFECT PARAMETER** tab.
 
+![Effect parameter controls](effects.png)
+
 1. Click **READ CURRENT PARAMETERS** to request the active preset's effect values.
 2. Select an effect block.
 3. Select an effect type.
@@ -159,6 +165,8 @@ Click **READ FROM PEDAL** to read and verify the settings. Rotate or drag a sett
 
 Reading or changing global settings requires both MIDI input and MIDI output.
 
+![Global pedal settings](settings.png)
+
 ## MIDI activity
 
 The **MIDI** tab contains the input/output port selectors, connection button, and timestamped activity log.
@@ -166,6 +174,8 @@ The **MIDI** tab contains the input/output port selectors, connection button, an
 Use the vertical scrollbar to inspect previous traffic. New messages keep the
 current scroll position unless the view is already at the bottom. The log does
 not change the pedal configuration.
+
+![MIDI activity and scrollback](midi.png)
 
 ## Theme
 
