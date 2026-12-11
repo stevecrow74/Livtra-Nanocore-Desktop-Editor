@@ -239,6 +239,49 @@ def decode_stored_effect_blocks(first_page, second_page=None):
     return decoded
 
 
+def decode_stored_chain_order(first_page):
+    if first_page is None:
+        return None
+    raw_first = bytes(first_page)
+    if raw_first.startswith(b"\xf0"):
+        raw_first = raw_first[1:]
+    if raw_first.endswith(b"\xf7"):
+        raw_first = raw_first[:-1]
+    if len(raw_first) <= 44:
+        return None
+    unpacked = unpack7(raw_first, 44)
+    marker = unpacked.index(16) if 16 in unpacked else -1
+    if marker < 8:
+        return None
+    order_ids = unpacked[marker - 8:marker]
+    if sorted(order_ids) != list(range(8)):
+        return None
+    block_names = {
+        block_id: block_name for block_name, block_id in BLOCKS.items()
+        if block_name != "Synth"
+    }
+    return [block_names[block_id] for block_id in order_ids]
+
+
+def parse_chain_order_notification(data):
+    data = bytes(data)
+    if data.startswith(b"\xf0"):
+        if not data.endswith(b"\xf7"):
+            return None
+        data = data[1:-1]
+    if (len(data) != 20 or data[:7] != b"\x7d\x4e\x43\x72\x00\x02\x6a"
+            or data[9:11] != b"\x00\x08"):
+        return None
+    order_ids = list(data[12:20])
+    if sorted(order_ids) != list(range(8)):
+        return None
+    block_names = {
+        block_id: block_name for block_name, block_id in BLOCKS.items()
+        if block_name != "Synth"
+    }
+    return [block_names[block_id] for block_id in order_ids]
+
+
 def decode_legacy_effect_blocks(frame):
     block_names = ("FX2", "AMP", "CAB", "DEL", "MOD", "REV", "EQ")
     raw = frame[1:-1]
@@ -464,6 +507,23 @@ class NanoCoreProtocol:
         return [0xF0, 0x7D, 0x4E, 0x43, 0x70, 0x00, 0x02,
                 seq_lo, seq_hi, 0x6D, 0x00, 0x02, 0x00, 0x00,
                 field_id & 0x7f, int(bool(enabled)), 0xF7]
+
+    def prime_chain_order(self):
+        seq_lo, seq_hi = self.next_seq()
+        return [0xF0, 0x7D, 0x4E, 0x43, 0x70, 0x00, 0x02,
+                seq_lo, seq_hi, 0x6D, 0x00, 0x01, 0x00, 0x00,
+                0x00, 0xF7]
+
+    def set_chain_order(self, order):
+        if (not isinstance(order, (list, tuple)) or len(order) != 8
+                or any(type(block_id) is not int for block_id in order)
+                or sorted(order) != list(range(8))):
+            raise ValueError("Chain order must contain each block ID from 0 to 7 once.")
+        values = [0x08, *order[:5], 0x00, *order[5:]]
+        seq_lo, seq_hi = self.next_seq()
+        return ([0xF0, 0x7D, 0x4E, 0x43, 0x70, 0x00, 0x02,
+                 seq_lo, seq_hi, 0x6D, 0x00, len(values),
+                 0x00, 0x00, 0x05] + values + [0xF7])
 
     def rename_preset(self, name):
         chars = [ord(c) & 0x7f for c in name[:8]]
@@ -817,6 +877,14 @@ class NanoCoreEditor:
         self.parameter_blocks = self.parameter_schema["blocks"] + [self.parameter_schema["synth"]]
         self.parameter_blocks_by_name = {block["name"]: block for block in self.parameter_blocks}
         self.block_states = {block["name"]: None for block in self.parameter_blocks}
+        self.chain_order = [
+            block_name for block_name in BLOCKS if block_name != "Synth"
+        ]
+        self.chain_order_known = False
+        self.chain_drag_source = None
+        self.chain_drag_target = None
+        self.chain_drag_widget = None
+        self.chain_selected_index = 0
         self.device_settings = None
         self.pending_settings = {}
         self.settings_write_queue = []
@@ -829,6 +897,7 @@ class NanoCoreEditor:
         self.pending_active_slot = None
         self.active_preset_read_failed = False
         self.pending_effect_read = None
+        self.startup_preset_names_pending = False
         self.effect_parameter_state = {}
         self.outport = None
         self.inport = None
@@ -855,15 +924,18 @@ class NanoCoreEditor:
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill="both", expand=True, padx=14, pady=8)
 
+        self.chain_tab = tk.Frame(self.notebook)
         self.preset_tab = tk.Frame(self.notebook)
         self.param_tab = tk.Frame(self.notebook)
         self.settings_tab = tk.Frame(self.notebook)
         self.activity_tab = tk.Frame(self.notebook)
         self.notebook.add(self.settings_tab, text="  SETTINGS  ")
+        self.notebook.add(self.chain_tab, text="  CHAIN  ")
         self.notebook.add(self.preset_tab, text="  PRESETS  ")
         self.notebook.add(self.param_tab, text="  EFFECT PARAMETER  ")
         self.notebook.add(self.activity_tab, text="  MIDI  ")
 
+        self.build_chain_editor()
         self.build_presets()
         self.build_parameter_editor()
         self.build_settings_editor()
@@ -872,6 +944,248 @@ class NanoCoreEditor:
         self.footer = tk.Label(self.root, text="Unofficial community editor • SysEx communication",
                                anchor="w", padx=16, pady=6)
         self.footer.pack(fill="x")
+
+    def build_chain_editor(self):
+        frame = tk.Frame(self.chain_tab)
+        frame.pack(fill="both", expand=True, padx=22, pady=18)
+        tk.Label(frame, text="EFFECT CHAIN", font=("Arial", 18, "bold")).pack(
+            anchor="w", pady=(0, 8))
+        tk.Label(
+            frame,
+            text=("Drag effect buttons into position, or select one and use MOVE UP/DOWN. "
+                  "Changes are sent to the connected pedal immediately. The saved "
+                  "preset order is loaded on connection. Save the live patch here "
+                  "or from PRESETS to keep your changes."),
+            wraplength=850, justify="left",
+        ).pack(anchor="w", pady=(0, 12))
+
+        self.chain_order_row = tk.Frame(frame)
+        self.chain_order_row.pack(fill="x", pady=(4, 12))
+
+        actions = tk.Frame(frame)
+        actions.pack(anchor="w")
+        self.chain_read_button = tk.Button(
+            actions, text="LOAD SAVED ORDER",
+            command=self.read_current_effect_parameters)
+        self.chain_read_button.pack(anchor="w", pady=(0, 8))
+        self.chain_up_button = tk.Button(
+            actions, text="MOVE UP",
+            command=lambda: self.move_chain_block(-1))
+        self.chain_up_button.pack(anchor="w", pady=4)
+        self.chain_down_button = tk.Button(
+            actions, text="MOVE DOWN",
+            command=lambda: self.move_chain_block(1))
+        self.chain_down_button.pack(anchor="w", pady=4)
+        self.chain_save_button = tk.Button(
+            actions, text="SAVE ORDER TO ACTIVE PRESET",
+            command=lambda: self.save_to_current_slot(include_chain_order=True))
+        self.chain_save_button.pack(anchor="w", pady=4)
+
+        self.chain_order_status = tk.Label(
+            frame,
+            text="Connect to the pedal, then load the saved order before moving blocks.",
+            anchor="w", justify="left", wraplength=850)
+        self.chain_order_status.pack(fill="x", pady=(12, 0))
+        self.refresh_chain_order_display()
+
+    def refresh_chain_order_display(self, selected_index=0):
+        if not hasattr(self, "chain_order_row"):
+            return
+        for widget in self.chain_order_row.winfo_children():
+            widget.destroy()
+        self.chain_order_buttons = []
+        if self.chain_order:
+            selected_index = min(selected_index, len(self.chain_order) - 1)
+        self.chain_selected_index = selected_index
+        for index, block_name in enumerate(self.chain_order):
+            if index:
+                tk.Label(
+                    self.chain_order_row, text="›", font=("Arial", 18),
+                ).pack(side="left", padx=2)
+            button = tk.Button(
+                self.chain_order_row, text=block_name, width=7, height=2,
+                font=("Arial", 10, "bold"), cursor="hand2",
+            )
+            button.pack(side="left", fill="x", expand=True)
+            button.bind(
+                "<ButtonPress-1>",
+                lambda event, item=index: self.begin_chain_drag(event, item))
+            button.bind("<B1-Motion>", self.drag_chain_block)
+            button.bind("<ButtonRelease-1>", self.drop_chain_block)
+            self.chain_order_buttons.append(button)
+        self.update_chain_order_controls()
+
+    def chain_button_at_x(self, x_root):
+        if not self.chain_order_buttons:
+            return None
+        return min(
+            range(len(self.chain_order_buttons)),
+            key=lambda index: abs(
+                x_root - (self.chain_order_buttons[index].winfo_rootx()
+                          + self.chain_order_buttons[index].winfo_width() / 2)),
+        )
+
+    def style_chain_order_buttons(self):
+        if not hasattr(self, "chain_order_buttons"):
+            return
+        colors = DARK if self.dark else LIGHT
+        can_move = self.connected and self.chain_order_known
+        for index, button in enumerate(self.chain_order_buttons):
+            highlighted = (
+                can_move and index in
+                (self.chain_selected_index, self.chain_drag_target)
+            )
+            button.configure(
+                bg=colors["accent"] if highlighted else colors["panel2"],
+                fg="#111111" if highlighted else colors["fg"],
+                activebackground=colors["accent"],
+                activeforeground="#111111",
+                relief="sunken" if highlighted else "flat",
+                state="normal" if can_move else "disabled",
+            )
+
+    def handle_chain_order_notification(self, order):
+        if order == self.chain_order:
+            return
+        self.chain_order = order
+        self.chain_order_known = True
+        self.refresh_chain_order_display()
+        self.log_line("Updated effect-chain order from the device.")
+
+    def update_chain_order_controls(self):
+        if not hasattr(self, "chain_read_button"):
+            return
+        can_read = (
+            self.connected and self.inport is not None
+            and self.current_slot is not None
+            and self.pending_effect_read is None
+        )
+        self.chain_read_button.configure(
+            state="normal" if can_read else "disabled")
+        can_move = self.connected and self.chain_order_known
+        self.chain_up_button.configure(
+            state="normal" if can_move else "disabled")
+        self.chain_down_button.configure(
+            state="normal" if can_move else "disabled")
+        can_save = (
+            self.connected and self.outport is not None
+            and self.current_slot is not None and self.chain_order_known
+        )
+        self.chain_save_button.configure(
+            state="normal" if can_save else "disabled")
+        self.style_chain_order_buttons()
+        if self.pending_effect_read is not None:
+            status = "Reading the saved preset order from the pedal…"
+        elif self.chain_order_known:
+            status = (
+                "Chain order is known. Moves apply live; save the patch "
+                "from PRESETS to retain them.")
+        else:
+            status = (
+                "Order not loaded. Connect MIDI input and output, then load the saved "
+                "order before moving blocks.")
+        self.chain_order_status.config(text=status)
+
+    def move_chain_block(self, direction):
+        if not self.connected or self.outport is None:
+            messagebox.showwarning("Not connected", "Connect to the NanoCore first.")
+            return
+        if not self.chain_order_known:
+            messagebox.showwarning(
+                "Chain order unknown",
+                "Load the saved order from the active preset before moving blocks.")
+            return
+        if not self.chain_order:
+            return
+        index = self.chain_selected_index
+        target_index = index + direction
+        if not 0 <= target_index < len(self.chain_order):
+            return
+
+        new_order = list(self.chain_order)
+        new_order[index], new_order[target_index] = (
+            new_order[target_index], new_order[index])
+        self.write_chain_order(new_order, target_index)
+
+    def begin_chain_drag(self, event, index):
+        if not self.connected or not self.chain_order_known:
+            return
+        if not 0 <= index < len(self.chain_order):
+            return
+        self.chain_drag_source = index
+        self.chain_drag_target = index
+        self.chain_drag_widget = event.widget
+        event.widget.grab_set()
+        self.chain_selected_index = index
+        self.style_chain_order_buttons()
+        self.chain_order_status.config(
+            text=f"Dragging {self.chain_order[index]} — drop it at the desired position.")
+        return "break"
+
+    def drag_chain_block(self, event):
+        if getattr(self, "chain_drag_source", None) is None:
+            return
+        target_index = self.chain_button_at_x(event.x_root)
+        if target_index is not None:
+            self.chain_drag_target = target_index
+            self.style_chain_order_buttons()
+            self.chain_order_status.config(
+                text=(f"Move {self.chain_order[self.chain_drag_source]} near "
+                      f"{self.chain_order[target_index]}; release to apply."))
+        return "break"
+
+    def drop_chain_block(self, event):
+        source_index = getattr(self, "chain_drag_source", None)
+        self.chain_drag_source = None
+        drag_widget = self.chain_drag_widget
+        self.chain_drag_widget = None
+        if drag_widget is not None and drag_widget.winfo_exists():
+            drag_widget.grab_release()
+        if source_index is None:
+            return
+        target_index = self.chain_button_at_x(event.x_root)
+        self.chain_drag_target = None
+        if target_index is None:
+            self.update_chain_order_controls()
+            return "break"
+        button = self.chain_order_buttons[target_index]
+        insert_index = target_index + int(
+            event.x_root >= button.winfo_rootx() + button.winfo_width() / 2)
+        new_order = list(self.chain_order)
+        dragged_block = new_order.pop(source_index)
+        if source_index < insert_index:
+            insert_index -= 1
+        insert_index = max(0, min(len(new_order), insert_index))
+        new_order.insert(insert_index, dragged_block)
+        if new_order != self.chain_order:
+            self.write_chain_order(new_order, insert_index)
+        else:
+            self.update_chain_order_controls()
+        return "break"
+
+    def write_chain_order(self, new_order, selected_index):
+        if not self.connected or self.outport is None:
+            messagebox.showwarning("Not connected", "Connect to the NanoCore first.")
+            return
+        if not self.chain_order_known:
+            messagebox.showwarning(
+                "Chain order unknown",
+                "Load the saved order from the active preset before moving blocks.")
+            return
+        order_ids = [BLOCKS[block_name] for block_name in new_order]
+        prime_message = self.protocol.prime_chain_order()
+        order_message = self.protocol.set_chain_order(order_ids)
+        if not self.send_sysex(prime_message, "Prime effect-chain order change"):
+            return
+        if not self.send_sysex(order_message, "Set effect-chain order"):
+            self.chain_order_known = False
+            self.update_chain_order_controls()
+            return
+
+        self.chain_order = new_order
+        self.chain_order_known = True
+        self.refresh_chain_order_display(selected_index)
+        self.log_line("Effect-chain order sent. Save the patch to retain the change.")
 
     def build_presets(self):
         frame = tk.Frame(self.preset_tab)
@@ -1012,6 +1326,7 @@ class NanoCoreEditor:
         self.active_preset_read_failed = True
         self.update_active_preset_display()
         self.log_line("MIDI ERROR: timed out waiting for the active preset response.")
+        self.finish_startup_preset_names()
 
     def handle_active_preset_response(self, response):
         sequence, slot = response
@@ -1022,20 +1337,26 @@ class NanoCoreEditor:
         if self.current_slot != slot:
             self.effect_parameter_state.clear()
             self.pending_effect_read = None
+            self.chain_order_known = False
+            self.refresh_chain_order_display()
         self.current_slot = slot
         self.slot_var.set(str(slot + 1))
         self.refresh_preset_dropdown()
         self.on_parameter_block_selected()
         self.log_line(f"Active device preset is {slot + 1}.")
+        self.read_current_effect_parameters()
+        if self.pending_effect_read is None:
+            self.finish_startup_preset_names()
 
     def update_preset_names_button(self):
         can_read = (self.connected and self.inport is not None
-                    and not self.preset_names_loading)
+                    and not self.preset_names_loading
+                    and not self.startup_preset_names_pending)
         self.preset_names_button.configure(
             state="normal" if can_read else "disabled")
 
     def read_preset_names(self):
-        if self.preset_names_loading:
+        if self.preset_names_loading or self.startup_preset_names_pending:
             return
         if not self.connected or self.inport is None:
             self.preset_names_status.config(
@@ -1081,6 +1402,12 @@ class NanoCoreEditor:
         self.root.after(
             PRESET_NAME_READ_TIMEOUT_MS,
             lambda key=(sequence, slot): self.preset_name_request_timeout(key))
+
+    def finish_startup_preset_names(self):
+        if not self.startup_preset_names_pending:
+            return
+        self.startup_preset_names_pending = False
+        self.read_preset_names()
 
     def preset_name_request_timeout(self, key):
         if self.pending_preset_name != key:
@@ -1129,6 +1456,7 @@ class NanoCoreEditor:
         else:
             status = f"Ready to read effect parameters from preset {self.current_slot + 1}."
         self.effect_read_status.config(text=status)
+        self.update_chain_order_controls()
 
     def read_current_effect_parameters(self):
         if self.pending_effect_read is not None:
@@ -1141,6 +1469,7 @@ class NanoCoreEditor:
             self.effect_read_status.config(
                 text="Read the active device preset before reading its parameters.")
             return
+        self.chain_order_known = False
         self.pending_effect_read = {
             "slot": self.current_slot,
             "sequence": self.protocol.seq,
@@ -1148,6 +1477,7 @@ class NanoCoreEditor:
             "offset": 0,
             "data": bytearray(),
             "last_chunk_length": None,
+            "first_page_raw": None,
         }
         self.effect_parameter_state.pop(self.current_slot, None)
         self.on_parameter_type_selected()
@@ -1172,6 +1502,7 @@ class NanoCoreEditor:
                 f"offset {pending['offset']}"):
             self.pending_effect_read = None
             self.update_effect_read_controls()
+            self.finish_startup_preset_names()
             return
         sequence = pending["request_sequence"]
         self.root.after(
@@ -1190,16 +1521,18 @@ class NanoCoreEditor:
         self.effect_read_status.config(
             text="No current parameter data was returned by the pedal.")
         self.log_line("MIDI ERROR: timed out reading current effect parameters.")
+        self.finish_startup_preset_names()
 
-    def handle_effect_parameter_page(self, response):
-        sequence, slot, offset, tag, data = response
+    def handle_effect_parameter_page(self, response, raw_frame):
+        sequence, slot, offset, _tag, data = response
         pending = self.pending_effect_read
         if (pending is None or pending["request_sequence"] != sequence
-                or pending["slot"] != slot or pending["offset"] != offset
-                or tag != (0, PRESET_PAGE_READ_LENGTH)):
+                or pending["slot"] != slot or pending["offset"] != offset):
             return
 
         pending["request_sequence"] = None
+        if offset == 0:
+            pending["first_page_raw"] = bytes(raw_frame)
         previous_length = pending["last_chunk_length"]
         pending["data"].extend(data)
         if (not data or (previous_length is not None
@@ -1227,6 +1560,7 @@ class NanoCoreEditor:
             if second_data else None
         )
         try:
+            chain_order = decode_stored_chain_order(pending["first_page_raw"])
             states = decode_stored_effect_blocks(first_page, second_page)
         except (IndexError, struct.error, ValueError) as exc:
             self.pending_effect_read = None
@@ -1234,7 +1568,15 @@ class NanoCoreEditor:
             self.effect_read_status.config(
                 text="Could not decode the current effect parameters.")
             self.log_line(f"MIDI ERROR: invalid current parameter data: {exc}")
+            self.finish_startup_preset_names()
             return
+        if chain_order is not None:
+            self.chain_order = chain_order
+            self.chain_order_known = True
+        elif not self.chain_order_known:
+            self.log_line(
+                "MIDI WARNING: preset data returned without a valid saved chain order.")
+        self.refresh_chain_order_display()
         states = {
             block_name: state
             for block_name, state in states.items()
@@ -1248,6 +1590,7 @@ class NanoCoreEditor:
             self.effect_read_status.config(
                 text="The pedal returned no recognizable effect parameters.")
             self.log_line("MIDI ERROR: no recognizable effect parameters in preset data.")
+            self.finish_startup_preset_names()
             return
         self.effect_parameter_state[slot] = states
         for block_name, state in states.items():
@@ -1257,6 +1600,7 @@ class NanoCoreEditor:
         self.update_effect_read_controls()
         self.log_line(
             f"Read current effect parameters from device preset {slot + 1}.")
+        self.finish_startup_preset_names()
 
     def apply_effect_parameter_state_to_selection(self):
         block_name = self.block_var.get()
@@ -1684,14 +2028,25 @@ class NanoCoreEditor:
             font=("Arial", 11, "bold"), padx=18)
         self.connect_btn.grid(row=1, column=3, padx=8)
 
-        self.log = tk.Text(self.activity_tab, height=15, wrap="word", state="disabled",
-                           font=("Courier", 10))
-        self.log.pack(fill="both", expand=True, padx=10, pady=10)
+        log_frame = tk.Frame(self.activity_tab)
+        log_frame.pack(fill="both", expand=True, padx=10, pady=10)
+        self.log = tk.Text(
+            log_frame, height=15, wrap="word", state="disabled",
+            font=("Courier", 10))
+        self.log_scrollbar = ttk.Scrollbar(
+            log_frame, orient="vertical", command=self.log.yview)
+        self.log.configure(yscrollcommand=self.log_scrollbar.set)
+        self.log.grid(row=0, column=0, sticky="nsew")
+        self.log_scrollbar.grid(row=0, column=1, sticky="ns")
+        log_frame.grid_rowconfigure(0, weight=1)
+        log_frame.grid_columnconfigure(0, weight=1)
 
     def log_line(self, text):
+        follow_tail = self.log.yview()[1] >= 0.999
         self.log.configure(state="normal")
         self.log.insert("end", time.strftime("%H:%M:%S ") + text + "\n")
-        self.log.see("end")
+        if follow_tail:
+            self.log.see("end")
         self.log.configure(state="disabled")
 
     def refresh_ports(self):
@@ -1759,8 +2114,13 @@ class NanoCoreEditor:
             self.send_sysex(self.protocol.ping(), "NanoCore heartbeat")
             if self.inport is not None:
                 self.request_global_settings()
+                self.startup_preset_names_pending = True
+                self.preset_names_status.config(
+                    text="Loading the active preset before reading preset names…")
+                self.update_preset_names_button()
                 self.request_active_preset()
-                self.read_preset_names()
+                if self.pending_active_slot is None:
+                    self.finish_startup_preset_names()
             else:
                 self.settings_status.config(
                     text="MIDI input is required to read and verify global settings.")
@@ -1796,7 +2156,12 @@ class NanoCoreEditor:
         self.current_slot = None
         self.active_preset_read_failed = False
         self.pending_effect_read = None
+        self.startup_preset_names_pending = False
         self.effect_parameter_state.clear()
+        self.chain_order_known = False
+        self.chain_drag_source = None
+        self.chain_drag_target = None
+        self.update_chain_order_controls()
         self.status.config(text="DISCONNECTED", fg="#d65b5b")
         self.connect_btn.config(text="CONNECT")
         if hasattr(self, "settings_status"):
@@ -1822,17 +2187,26 @@ class NanoCoreEditor:
         if getattr(message, "type", None) != "sysex":
             return
         data = bytes(message.data)
+        chain_order = parse_chain_order_notification(data)
+        if chain_order is not None:
+            self.root.after(
+                0, lambda order=chain_order:
+                self.handle_chain_order_notification(order))
+            return
         stripped_prefix = bytes((0x7D, 0x4E, 0x43, 0x71))
         full_prefix = b"\xf0" + stripped_prefix
         if not data.startswith(stripped_prefix) and not data.startswith(full_prefix):
             return
         try:
             page_response = parse_preset_page_response(data)
-            if (page_response is not None
-                    and page_response[3] == (0, PRESET_PAGE_READ_LENGTH)):
+            pending = self.pending_effect_read
+            if (page_response is not None and pending is not None
+                    and pending["request_sequence"] == page_response[0]
+                    and pending["slot"] == page_response[1]
+                    and pending["offset"] == page_response[2]):
                 self.root.after(
-                    0, lambda result=page_response:
-                    self.handle_effect_parameter_page(result))
+                    0, lambda result=page_response, raw=bytes(data):
+                    self.handle_effect_parameter_page(result, raw))
                 return
             active_response = parse_active_preset_response(data)
             if active_response is not None:
@@ -1892,6 +2266,7 @@ class NanoCoreEditor:
         self.active_preset_read_failed = False
         self.pending_effect_read = None
         self.effect_parameter_state.pop(pc, None)
+        self.chain_order_known = False
         self.current_slot = pc
         self.refresh_preset_dropdown()
         self.on_parameter_block_selected()
@@ -1903,7 +2278,7 @@ class NanoCoreEditor:
              f"Save the currently loaded live patch to device preset slot {number}?"):
             self.send_sysex(self.protocol.save_preset(number - 1), f"Save current patch to slot {number}")
 
-    def save_to_current_slot(self):
+    def save_to_current_slot(self, include_chain_order=False):
         if not self.connected or self.outport is None:
             messagebox.showwarning("Not connected", "Connect to the NanoCore first.")
             return
@@ -1912,12 +2287,21 @@ class NanoCoreEditor:
                 "Active preset unknown",
                 "Read the active preset from the device or recall a preset first.")
             return
+        if include_chain_order and not self.chain_order_known:
+            messagebox.showwarning(
+                "Chain order unknown",
+                "Load the active preset's chain order before saving it.")
+            return
         number = self.current_slot + 1
         name = self.preset_names[self.current_slot]
         name_text = f" ({name})" if name else ""
+        content = (
+            "the current live patch, including its effect-chain order"
+            if include_chain_order else "the current live patch"
+        )
         if messagebox.askyesno(
                 "Confirm save",
-                f"Save the current live patch to active preset slot {number}{name_text}?"):
+                f"Save {content} to active preset slot {number}{name_text}?"):
             self.send_sysex(
                 self.protocol.save_preset(self.current_slot),
                 f"Save current patch to active slot {number}")
@@ -1938,15 +2322,15 @@ class NanoCoreEditor:
     def apply_theme(self):
         c = DARK if self.dark else LIGHT
         self.root.configure(bg=c["bg"])
-        for widget in (self.top, self.connection, self.preset_tab, self.param_tab,
-                       self.settings_tab, self.activity_tab, self.footer):
+        for widget in (self.top, self.connection, self.chain_tab, self.preset_tab,
+                       self.param_tab, self.settings_tab, self.activity_tab, self.footer):
             widget.configure(bg=c["bg"])
         for widget in self.top.winfo_children():
             if isinstance(widget, tk.Label):
                 widget.configure(bg=c["bg"], fg=c["fg"])
         self.status.configure(bg=c["bg"], fg="#36c879" if self.connected else "#d65b5b")
-        for parent in (self.preset_tab, self.param_tab, self.settings_tab,
-                       self.activity_tab):
+        for parent in (self.chain_tab, self.preset_tab, self.param_tab,
+                       self.settings_tab, self.activity_tab):
             for widget in parent.winfo_children():
                 self.theme_widget(widget, c)
         self.footer.configure(bg=c["panel"], fg=c["muted"])
@@ -1954,6 +2338,7 @@ class NanoCoreEditor:
         for widget in (self.theme_btn, self.refresh_btn, self.connect_btn):
             widget.configure(bg=c["panel2"], fg=c["fg"], activebackground=c["accent"],
                              activeforeground="#111111", relief="flat", padx=10, pady=6)
+        self.style_chain_order_buttons()
 
     def theme_widget(self, widget, c):
         try:
@@ -1969,6 +2354,10 @@ class NanoCoreEditor:
                                  activeforeground=c["fg"], selectcolor=c["panel2"])
             elif isinstance(widget, tk.Entry):
                 widget.configure(bg=c["entry"], fg=c["fg"], insertbackground=c["fg"])
+            elif isinstance(widget, tk.Listbox):
+                widget.configure(
+                    bg=c["entry"], fg=c["fg"], selectbackground=c["accent"],
+                    selectforeground="#111111")
             elif isinstance(widget, tk.Spinbox):
                 widget.configure(bg=c["entry"], fg=c["fg"], buttonbackground=c["panel2"],
                                  insertbackground=c["fg"])

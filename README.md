@@ -1,6 +1,6 @@
 # NanoCore Desktop Editor
 
-NanoCore Linux Desktop Editor is an unofficial desktop interface for the Livtra NanoCore pedal. It uses MIDI SysEx and MIDI control messages to inspect and change presets, effect parameters, and global pedal settings.
+NanoCore Desktop Editor is an unofficial desktop interface for the Livtra NanoCore pedal. It uses MIDI SysEx and MIDI control messages to inspect and change presets, effect-chain order, effect parameters, and global pedal settings.
 
 ## Requirements
 
@@ -68,9 +68,10 @@ Open the **PRESETS** tab.
 
 ### Read the active preset
 
-Click **READ ACTIVE PRESET** to ask the pedal which preset slot is active.
-
-The application also attempts to read preset names after it connects.
+On connection, the editor reads the active preset slot, then loads that
+preset's effect states and saved chain order before reading preset names from
+the device. Click **READ ACTIVE PRESET** to refresh the active slot and its
+effect data manually.
 
 ### Recall a preset
 
@@ -102,6 +103,24 @@ Saving writes the current live patch to the selected device slot. It is therefor
 2. Click **RENAME ACTIVE PRESET**.
 
 Rename is sent to the active patch. Save the patch to a device slot to retain the name.
+
+## Effect chain
+
+Open the **CHAIN** tab to see the active preset's saved order, which is loaded
+automatically on connection. **LOAD SAVED ORDER** rereads it manually. Drag
+the effect buttons into position, or select a button and use **MOVE UP** or
+**MOVE DOWN**.
+Dropping a button sends the new order to the connected pedal immediately; a
+preset save is only needed to retain the order after switching patches.
+Click **SAVE ORDER TO ACTIVE PRESET** to save without leaving this tab. The
+device saves the entire current live patch, including the chain order, and
+confirms before overwriting the active slot.
+
+The displayed order also updates when a valid chain-order change is received
+from the pedal, including changes made directly on the device.
+
+The order controls cover FX1, FX2, AMP, CAB, DEL, MOD, REV, and EQ. They require
+MIDI input and output so the editor can read the saved order and send changes.
 
 ## Effect parameters
 
@@ -144,7 +163,9 @@ Reading or changing global settings requires both MIDI input and MIDI output.
 
 The **MIDI** tab contains the input/output port selectors, connection button, and timestamped activity log.
 
-Use the log to verify port selection and to diagnose timeout or connection errors. The log does not change the pedal configuration.
+Use the vertical scrollbar to inspect previous traffic. New messages keep the
+current scroll position unless the view is already at the bottom. The log does
+not change the pedal configuration.
 
 ## Theme
 

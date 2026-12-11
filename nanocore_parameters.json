@@ -1,0 +1,3901 @@
+{
+  "blocks": [
+    {
+      "id": "fx1",
+      "name": "FX1",
+      "onOffCC": 20,
+      "typeCC": 40,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "Gate",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -100,
+              "max": 0,
+              "unit": "dB",
+              "default": -80,
+              "cc": 50
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 5,
+              "max": 100,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 50,
+              "sysexParamIndex": 1
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Auto Gate",
+          "params": [
+            {
+              "kind": "range",
+              "id": "sensitivity",
+              "label": "Sensitivity",
+              "min": -6,
+              "max": 60,
+              "unit": "dB",
+              "decimals": 1,
+              "default": 27,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 20,
+              "max": 300,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 109.9,
+              "sysexParamIndex": 1
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Gate + Compressor (NC-Com)",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gate_threshold",
+              "label": "Gate Threshold",
+              "min": -100,
+              "max": 0,
+              "unit": "dB",
+              "default": -80,
+              "cc": 50
+            },
+            {
+              "kind": "range",
+              "id": "comp_threshold",
+              "label": "Compressor Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -20,
+              "cc": 51
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 4,
+              "cc": 52
+            },
+            {
+              "kind": "range",
+              "id": "knee",
+              "label": "Knee",
+              "min": 0,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 53
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 200,
+              "unit": "ms",
+              "default": 10,
+              "cc": 54
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 1000,
+              "unit": "ms",
+              "default": 100,
+              "cc": 55
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 56
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Compressor",
+          "params": [
+            {
+              "kind": "range",
+              "id": "comp_threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -20,
+              "cc": 51
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 4,
+              "cc": 52
+            },
+            {
+              "kind": "range",
+              "id": "knee",
+              "label": "Knee",
+              "min": 0,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 53
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 200,
+              "unit": "ms",
+              "default": 10,
+              "cc": 54
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 1000,
+              "unit": "ms",
+              "default": 100,
+              "cc": 55
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 56
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Env Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "freq",
+              "label": "Freq",
+              "min": 10,
+              "max": 20000,
+              "unit": "Hz",
+              "default": 400,
+              "curve": "exp",
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "env",
+              "label": "Env",
+              "min": 0,
+              "max": 20000,
+              "unit": "Hz",
+              "default": 1000,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "q",
+              "label": "Q",
+              "min": 0.1,
+              "max": 20,
+              "decimals": 1,
+              "default": 8,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "sysexParamIndex": 3
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "freq",
+              "label": "Freq",
+              "min": 163,
+              "max": 3500,
+              "unit": "Hz",
+              "default": 800,
+              "curve": "exp",
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "sweep",
+              "label": "Sweep",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0,
+              "max": 8,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 1.5,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "shape",
+              "label": "Shape",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Motion Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0,
+              "max": 15,
+              "unit": "Hz",
+              "decimals": 1,
+              "default": 2,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "voice",
+              "label": "Voice",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "sweep",
+              "label": "Sweep",
+              "min": 0,
+              "max": 100,
+              "default": 55,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Peak Comp",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -6,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 2,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 32,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 22.9,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 56,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 23.1,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Parallel Comp",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -12,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0.01,
+              "max": 250,
+              "unit": "ms",
+              "decimals": 2,
+              "default": 2.2,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 10,
+              "max": 2500,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 216,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 200,
+              "default": 200,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Classic Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "low_freq",
+              "label": "Low Freq",
+              "min": 20,
+              "max": 500,
+              "unit": "Hz",
+              "default": 455,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "high_freq",
+              "label": "High Freq",
+              "min": 500,
+              "max": 5000,
+              "unit": "Hz",
+              "default": 2155,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Retro Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "low_freq",
+              "label": "Low Freq",
+              "min": 20,
+              "max": 500,
+              "unit": "Hz",
+              "default": 435,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "high_freq",
+              "label": "High Freq",
+              "min": 500,
+              "max": 5000,
+              "unit": "Hz",
+              "default": 1901,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Bass Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "q_trim",
+              "label": "Q Trim",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "volume_trim",
+              "label": "Volume Trim",
+              "min": 0,
+              "max": 100,
+              "default": 70,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fx2",
+      "name": "FX2",
+      "onOffCC": 21,
+      "typeCC": 41,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "Scream",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Klone",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "OCD",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "DS2",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "PIFUZZ",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Range",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "XAC",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Fiman",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gain",
+              "label": "Gain",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 57
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 58
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 59
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "Pitch",
+          "params": [
+            {
+              "kind": "range",
+              "id": "pitch",
+              "label": "Pitch",
+              "min": -24,
+              "max": 24,
+              "unit": "st",
+              "default": 0,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "fine",
+              "label": "Fine",
+              "min": -1,
+              "max": 1,
+              "decimals": 2,
+              "default": 0,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 70
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Envelope Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "freq",
+              "label": "Freq",
+              "min": 10,
+              "max": 20000,
+              "unit": "Hz",
+              "default": 400,
+              "curve": "exp",
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "env",
+              "label": "Env",
+              "min": 0,
+              "max": 20000,
+              "unit": "Hz",
+              "default": 1000,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "q",
+              "label": "Q",
+              "min": 0.1,
+              "max": 20,
+              "decimals": 1,
+              "default": 8,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 71
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "freq",
+              "label": "Freq",
+              "min": 163,
+              "max": 3500,
+              "unit": "Hz",
+              "default": 800,
+              "curve": "exp",
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "sweep",
+              "label": "Sweep",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0,
+              "max": 8,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 1.5,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "shape",
+              "label": "Shape",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Motion Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0,
+              "max": 15,
+              "unit": "Hz",
+              "decimals": 1,
+              "default": 2,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "voice",
+              "label": "Voice",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "sweep",
+              "label": "Sweep",
+              "min": 0,
+              "max": 100,
+              "default": 55,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "sysexParamIndex": 4
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Gate",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -100,
+              "max": 0,
+              "unit": "dB",
+              "default": -80,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 5,
+              "max": 100,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 50,
+              "cc": 69
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "Auto Gate",
+          "params": [
+            {
+              "kind": "range",
+              "id": "sensitivity",
+              "label": "Sensitivity",
+              "min": -6,
+              "max": 60,
+              "unit": "dB",
+              "decimals": 1,
+              "default": 27,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 20,
+              "max": 300,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 109.9,
+              "cc": 69
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "Gate + Compressor (NC-Com)",
+          "params": [
+            {
+              "kind": "range",
+              "id": "gate_threshold",
+              "label": "Gate Threshold",
+              "min": -100,
+              "max": 0,
+              "unit": "dB",
+              "default": -80,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "comp_threshold",
+              "label": "Compressor Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -20,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 4,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "knee",
+              "label": "Knee",
+              "min": 0,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 200,
+              "unit": "ms",
+              "default": 10,
+              "cc": 72
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 1000,
+              "unit": "ms",
+              "default": 100,
+              "cc": 73
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 6
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "Compressor",
+          "params": [
+            {
+              "kind": "range",
+              "id": "comp_threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -20,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 4,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "knee",
+              "label": "Knee",
+              "min": 0,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 200,
+              "unit": "ms",
+              "default": 10,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 1000,
+              "unit": "ms",
+              "default": 100,
+              "cc": 72
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 73
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "Peak Comp",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -6,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "ratio",
+              "label": "Ratio",
+              "min": 1,
+              "max": 20,
+              "unit": ":1",
+              "decimals": 1,
+              "default": 2,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0,
+              "max": 32,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 22.9,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 0,
+              "max": 56,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 23.1,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "makeup",
+              "label": "Makeup",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "Parallel Comp",
+          "params": [
+            {
+              "kind": "range",
+              "id": "threshold",
+              "label": "Threshold",
+              "min": -60,
+              "max": 0,
+              "unit": "dB",
+              "default": -12,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0.01,
+              "max": 250,
+              "unit": "ms",
+              "decimals": 2,
+              "default": 2.2,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 10,
+              "max": 2500,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 216,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 200,
+              "default": 200,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -24,
+              "max": 24,
+              "unit": "dB",
+              "default": 0,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "Classic Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "low_freq",
+              "label": "Low Freq",
+              "min": 20,
+              "max": 500,
+              "unit": "Hz",
+              "default": 455,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "high_freq",
+              "label": "High Freq",
+              "min": 500,
+              "max": 5000,
+              "unit": "Hz",
+              "default": 2155,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "Retro Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "low_freq",
+              "label": "Low Freq",
+              "min": 20,
+              "max": 500,
+              "unit": "Hz",
+              "default": 435,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "high_freq",
+              "label": "High Freq",
+              "min": 500,
+              "max": 5000,
+              "unit": "Hz",
+              "default": 1901,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "Bass Wah",
+          "params": [
+            {
+              "kind": "range",
+              "id": "position",
+              "label": "Position",
+              "min": 0,
+              "max": 100,
+              "default": 0,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "q_trim",
+              "label": "Q Trim",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "volume_trim",
+              "label": "Volume Trim",
+              "min": 0,
+              "max": 100,
+              "default": 70,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -60,
+              "max": 6,
+              "unit": "dB",
+              "default": 0,
+              "cc": 72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amp",
+      "name": "AMP",
+      "onOffCC": 23,
+      "typeCC": 43,
+      "commonParams": [
+        {
+          "kind": "range",
+          "id": "gain",
+          "label": "Gain",
+          "min": 0,
+          "max": 1,
+          "decimals": 2,
+          "default": 1,
+          "cc": 60
+        },
+        {
+          "kind": "range",
+          "id": "bass",
+          "label": "Bass",
+          "min": -10,
+          "max": 10,
+          "unit": "dB",
+          "default": 0,
+          "cc": 61
+        },
+        {
+          "kind": "range",
+          "id": "mid",
+          "label": "Mid",
+          "min": -10,
+          "max": 10,
+          "unit": "dB",
+          "default": 0,
+          "cc": 62
+        },
+        {
+          "kind": "range",
+          "id": "treble",
+          "label": "Treble",
+          "min": -10,
+          "max": 10,
+          "unit": "dB",
+          "default": 0,
+          "cc": 63
+        },
+        {
+          "kind": "range",
+          "id": "level",
+          "label": "Level",
+          "min": 0,
+          "max": 100,
+          "default": 80,
+          "cc": 64
+        }
+      ],
+      "types": [
+        {
+          "id": 0,
+          "name": "BogXTC1",
+          "params": []
+        },
+        {
+          "id": 1,
+          "name": "BogXTC2",
+          "params": []
+        },
+        {
+          "id": 2,
+          "name": "ENGP1",
+          "params": []
+        },
+        {
+          "id": 3,
+          "name": "ENGP2",
+          "params": []
+        },
+        {
+          "id": 4,
+          "name": "Fd59Bm",
+          "params": []
+        },
+        {
+          "id": 5,
+          "name": "Fd65Dk",
+          "params": []
+        },
+        {
+          "id": 6,
+          "name": "Hiw103",
+          "params": []
+        },
+        {
+          "id": 7,
+          "name": "MarDSL1",
+          "params": []
+        },
+        {
+          "id": 8,
+          "name": "MarDSL2",
+          "params": []
+        },
+        {
+          "id": 9,
+          "name": "Mar8001",
+          "params": []
+        },
+        {
+          "id": 10,
+          "name": "Mar8002",
+          "params": []
+        },
+        {
+          "id": 11,
+          "name": "MesR1",
+          "params": []
+        },
+        {
+          "id": 12,
+          "name": "MesR2",
+          "params": []
+        },
+        {
+          "id": 13,
+          "name": "MesR3",
+          "params": []
+        },
+        {
+          "id": 14,
+          "name": "OgG120",
+          "params": []
+        },
+        {
+          "id": 15,
+          "name": "Pey51501",
+          "params": []
+        },
+        {
+          "id": 16,
+          "name": "Pey51502",
+          "params": []
+        },
+        {
+          "id": 17,
+          "name": "Pey6505",
+          "params": []
+        },
+        {
+          "id": 18,
+          "name": "RanT21",
+          "params": []
+        },
+        {
+          "id": 19,
+          "name": "RanT22",
+          "params": []
+        },
+        {
+          "id": 20,
+          "name": "RoJC120",
+          "params": []
+        },
+        {
+          "id": 21,
+          "name": "SLO1001",
+          "params": []
+        },
+        {
+          "id": 22,
+          "name": "SLO1002",
+          "params": []
+        },
+        {
+          "id": 23,
+          "name": "SLO1003",
+          "params": []
+        },
+        {
+          "id": 24,
+          "name": "VXAC30",
+          "params": []
+        },
+        {
+          "id": 25,
+          "name": "ApSVTVR",
+          "params": []
+        },
+        {
+          "id": 26,
+          "name": "ApSVTCL",
+          "params": []
+        },
+        {
+          "id": 27,
+          "name": "Adn900",
+          "params": []
+        },
+        {
+          "id": 28,
+          "name": "Hiw320",
+          "params": []
+        },
+        {
+          "id": 29,
+          "name": "MarSup",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "cab",
+      "name": "CAB",
+      "onOffCC": 24,
+      "typeCC": 44,
+      "commonParams": [
+        {
+          "kind": "range",
+          "id": "low_cut",
+          "label": "Low Cut",
+          "min": 20,
+          "max": 500,
+          "unit": "Hz",
+          "default": 20,
+          "curve": "exp",
+          "cc": 65
+        },
+        {
+          "kind": "range",
+          "id": "high_cut",
+          "label": "High Cut",
+          "min": 2000,
+          "max": 20000,
+          "unit": "Hz",
+          "default": 20000,
+          "curve": "exp",
+          "cc": 66
+        },
+        {
+          "kind": "range",
+          "id": "level",
+          "label": "Level",
+          "min": 0,
+          "max": 100,
+          "default": 100,
+          "cc": 67
+        }
+      ],
+      "types": [
+        {
+          "id": 0,
+          "name": "Bog412A",
+          "params": []
+        },
+        {
+          "id": 1,
+          "name": "Bog412B",
+          "params": []
+        },
+        {
+          "id": 2,
+          "name": "Eng412A",
+          "params": []
+        },
+        {
+          "id": 3,
+          "name": "Eng412B",
+          "params": []
+        },
+        {
+          "id": 4,
+          "name": "FdTR212",
+          "params": []
+        },
+        {
+          "id": 5,
+          "name": "Fd59BM410",
+          "params": []
+        },
+        {
+          "id": 6,
+          "name": "Hiw412",
+          "params": []
+        },
+        {
+          "id": 7,
+          "name": "Mar412A",
+          "params": []
+        },
+        {
+          "id": 8,
+          "name": "Mar412B",
+          "params": []
+        },
+        {
+          "id": 9,
+          "name": "Mar96412A",
+          "params": []
+        },
+        {
+          "id": 10,
+          "name": "Mar96412B",
+          "params": []
+        },
+        {
+          "id": 11,
+          "name": "Mes412A",
+          "params": []
+        },
+        {
+          "id": 12,
+          "name": "Mes412B",
+          "params": []
+        },
+        {
+          "id": 13,
+          "name": "Mes412C",
+          "params": []
+        },
+        {
+          "id": 14,
+          "name": "Og412",
+          "params": []
+        },
+        {
+          "id": 15,
+          "name": "pey412A",
+          "params": []
+        },
+        {
+          "id": 16,
+          "name": "pey412B",
+          "params": []
+        },
+        {
+          "id": 17,
+          "name": "peyVk412",
+          "params": []
+        },
+        {
+          "id": 18,
+          "name": "Ran112A",
+          "params": []
+        },
+        {
+          "id": 19,
+          "name": "Ran112B",
+          "params": []
+        },
+        {
+          "id": 20,
+          "name": "Ran112C",
+          "params": []
+        },
+        {
+          "id": 21,
+          "name": "SLO412A",
+          "params": []
+        },
+        {
+          "id": 22,
+          "name": "SLO412B",
+          "params": []
+        },
+        {
+          "id": 23,
+          "name": "SLO412C",
+          "params": []
+        },
+        {
+          "id": 24,
+          "name": "AC30212",
+          "params": []
+        },
+        {
+          "id": 25,
+          "name": "AP810",
+          "params": []
+        },
+        {
+          "id": 26,
+          "name": "Ap410",
+          "params": []
+        },
+        {
+          "id": 27,
+          "name": "Adn410",
+          "params": []
+        },
+        {
+          "id": 28,
+          "name": "HiwB410",
+          "params": []
+        },
+        {
+          "id": 29,
+          "name": "Mar412",
+          "params": []
+        }
+      ]
+    },
+    {
+      "id": "mod",
+      "name": "MOD",
+      "onOffCC": 25,
+      "typeCC": 45,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "Chorus",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.1,
+              "max": 3.74,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 2.3,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 1,
+              "unit": "ms",
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 69
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Phaser",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.05,
+              "max": 5,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": -95,
+              "max": 95,
+              "default": 20,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 70
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Flanger",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.05,
+              "max": 5,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 0.8,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": -95,
+              "max": 95,
+              "default": 55,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 35,
+              "cc": 70
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Tremolo",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.01,
+              "max": 20,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 5.01,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 100,
+              "default": 60,
+              "cc": 69
+            },
+            {
+              "kind": "enum",
+              "id": "wave",
+              "label": "Wave",
+              "default": 0,
+              "cc": 70,
+              "options": [
+                "Sine",
+                "Triangle",
+                "Square",
+                "Saw"
+              ]
+            },
+            {
+              "kind": "range",
+              "id": "smooth",
+              "label": "Smooth",
+              "min": 0,
+              "max": 40,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 0,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Vibrato",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.01,
+              "max": 20,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 9.01,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 20,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 0.4,
+              "cc": 69
+            },
+            {
+              "kind": "enum",
+              "id": "wave",
+              "label": "Wave",
+              "default": 0,
+              "cc": 70,
+              "options": [
+                "Sine",
+                "Triangle",
+                "Square",
+                "Saw"
+              ]
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 80,
+              "cc": 71
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "Velvet Vibrato",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.45,
+              "max": 10,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 1,
+              "curve": "exp",
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "wave",
+              "label": "Wave",
+              "min": 0,
+              "max": 100,
+              "default": 75,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "voice",
+              "label": "Voice",
+              "min": 0,
+              "max": 100,
+              "default": 45,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 71
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 100,
+              "cc": 72
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "Chorus II",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "amount",
+              "label": "Amount",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0,
+              "cc": 70
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 1,
+              "decimals": 2,
+              "default": 0.5,
+              "cc": 71
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "Phaser II",
+          "params": [
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 100,
+              "default": 45,
+              "sysexParamIndex": 0
+            },
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.05,
+              "max": 5,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 2.77,
+              "sysexParamIndex": 1
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": -95,
+              "max": 95,
+              "default": 0,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 65,
+              "sysexParamIndex": 3
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "Jet Flanger",
+          "params": [
+            {
+              "kind": "range",
+              "id": "rate",
+              "label": "Rate",
+              "min": 0.05,
+              "max": 5,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 0.55,
+              "cc": 68
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 100,
+              "default": 70,
+              "cc": 69
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": -95,
+              "max": 95,
+              "default": 5,
+              "sysexParamIndex": 2
+            },
+            {
+              "kind": "range",
+              "id": "phase",
+              "label": "Phase",
+              "min": 0,
+              "max": 360,
+              "unit": "°",
+              "default": 95,
+              "sysexParamIndex": 3
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 55,
+              "sysexParamIndex": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "del",
+      "name": "DEL",
+      "onOffCC": 26,
+      "typeCC": 46,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "BBD",
+          "params": [
+            {
+              "kind": "range",
+              "id": "delay",
+              "label": "Delay",
+              "min": 1,
+              "max": 2000,
+              "unit": "ms",
+              "default": 350,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 48,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "age",
+              "label": "Age",
+              "min": 0,
+              "max": 100,
+              "default": 65,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 77
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Digital",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 350,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 32,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 32,
+              "cc": 76
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Duck",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 450,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 42,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "sensitivity",
+              "label": "Sensitivity",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "depth",
+              "label": "Depth",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 77
+            },
+            {
+              "kind": "range",
+              "id": "attack",
+              "label": "Attack",
+              "min": 0.1,
+              "max": 100,
+              "unit": "ms",
+              "decimals": 1,
+              "default": 5,
+              "cc": 78
+            },
+            {
+              "kind": "range",
+              "id": "release",
+              "label": "Release",
+              "min": 10,
+              "max": 2000,
+              "unit": "ms",
+              "default": 200,
+              "cc": 79
+            },
+            {
+              "kind": "range",
+              "id": "filter",
+              "label": "Filter",
+              "min": 0,
+              "max": 100,
+              "default": 55,
+              "sysexParamIndex": 6
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "sysexParamIndex": 7
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Ice",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 501,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 30,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "interval",
+              "label": "Interval",
+              "min": -12,
+              "max": 12,
+              "unit": "st",
+              "default": 12,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 77
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Reverse",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 600,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 25,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 76
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "LoFi",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 2,
+              "max": 3000,
+              "unit": "ms",
+              "default": 350,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 40,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "bit_depth",
+              "label": "Bit Depth",
+              "min": 4,
+              "max": 16,
+              "unit": "bit",
+              "default": 8,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "lofi_mix",
+              "label": "LoFi Mix",
+              "min": 0,
+              "max": 100,
+              "default": 70,
+              "cc": 77
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 78
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Smear",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 651,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 45,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "smear",
+              "label": "Smear",
+              "min": 0,
+              "max": 100,
+              "default": 68,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "filter",
+              "label": "Filter",
+              "min": 0,
+              "max": 100,
+              "default": 42,
+              "cc": 77
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 78
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Mod Delay",
+          "params": [
+            {
+              "kind": "range",
+              "id": "time",
+              "label": "Time",
+              "min": 0.1,
+              "max": 3000,
+              "unit": "ms",
+              "default": 420,
+              "cc": 74
+            },
+            {
+              "kind": "range",
+              "id": "feedback",
+              "label": "Feedback",
+              "min": 0,
+              "max": 95,
+              "default": 38,
+              "cc": 75
+            },
+            {
+              "kind": "range",
+              "id": "mod_depth",
+              "label": "Mod Depth",
+              "min": 0,
+              "max": 20,
+              "unit": "ms",
+              "default": 4,
+              "cc": 76
+            },
+            {
+              "kind": "range",
+              "id": "mod_rate",
+              "label": "Mod Rate",
+              "min": 0.05,
+              "max": 5,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 1,
+              "cc": 77
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 78
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rev",
+      "name": "REV",
+      "onOffCC": 27,
+      "typeCC": 47,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "Room",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0.5,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 1.2,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 0,
+              "max": 80,
+              "unit": "ms",
+              "default": 5,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 65,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "mod",
+              "label": "Mod",
+              "min": 0,
+              "max": 100,
+              "default": 10,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 30,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "Plate",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0.5,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 2.5,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 0,
+              "max": 80,
+              "unit": "ms",
+              "default": 12,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 70,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "mod",
+              "label": "Mod",
+              "min": 0,
+              "max": 100,
+              "default": 25,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 35,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Hall",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0.5,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 4,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 0,
+              "max": 80,
+              "unit": "ms",
+              "default": 24,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 58,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "lf_damp",
+              "label": "LF Damp",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 38,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Concert",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0.5,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 5.5,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 0,
+              "max": 80,
+              "unit": "ms",
+              "default": 32,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "hf_damp",
+              "label": "HF Damp",
+              "min": 0,
+              "max": 100,
+              "default": 55,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "mod",
+              "label": "Mod",
+              "min": 0,
+              "max": 100,
+              "default": 30,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Shimmer",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 3.2,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 5,
+              "max": 120,
+              "unit": "ms",
+              "default": 5,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 58,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "pitch",
+              "label": "Pitch",
+              "min": -24,
+              "max": 24,
+              "unit": "st",
+              "default": 12,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Cloud",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 1,
+              "max": 100,
+              "unit": "s",
+              "decimals": 0,
+              "default": 55,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 75,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "mod_depth",
+              "label": "Mod Depth",
+              "min": 0,
+              "max": 100,
+              "default": 40,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "mod_rate",
+              "label": "Mod Rate",
+              "min": 0.02,
+              "max": 0.25,
+              "unit": "Hz",
+              "decimals": 2,
+              "default": 0.1,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 89
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Spring",
+          "params": [
+            {
+              "kind": "range",
+              "id": "decay",
+              "label": "Decay",
+              "min": 0,
+              "max": 12,
+              "unit": "s",
+              "decimals": 1,
+              "default": 2,
+              "cc": 85
+            },
+            {
+              "kind": "range",
+              "id": "pre_delay",
+              "label": "Pre Delay",
+              "min": 5,
+              "max": 80,
+              "unit": "ms",
+              "default": 20,
+              "cc": 86
+            },
+            {
+              "kind": "range",
+              "id": "crossover",
+              "label": "Crossover",
+              "min": 800,
+              "max": 8000,
+              "unit": "Hz",
+              "default": 4501,
+              "cc": 87
+            },
+            {
+              "kind": "range",
+              "id": "tone",
+              "label": "Tone",
+              "min": 0,
+              "max": 100,
+              "default": 20,
+              "cc": 88
+            },
+            {
+              "kind": "range",
+              "id": "mix",
+              "label": "Mix",
+              "min": 0,
+              "max": 100,
+              "default": 50,
+              "cc": 89
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eq",
+      "name": "EQ",
+      "onOffCC": 28,
+      "typeCC": 48,
+      "commonParams": [],
+      "types": [
+        {
+          "id": 0,
+          "name": "3-band EQ",
+          "params": [
+            {
+              "kind": "range",
+              "id": "low",
+              "label": "Low",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 91
+            },
+            {
+              "kind": "range",
+              "id": "mid",
+              "label": "Mid",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 92
+            },
+            {
+              "kind": "range",
+              "id": "high",
+              "label": "High",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 93
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -12,
+              "max": 12,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 3
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "name": "6-band EQ",
+          "params": [
+            {
+              "kind": "range",
+              "id": "b120",
+              "label": "120 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 91
+            },
+            {
+              "kind": "range",
+              "id": "b250",
+              "label": "250 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 92
+            },
+            {
+              "kind": "range",
+              "id": "b500",
+              "label": "500 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 93
+            },
+            {
+              "kind": "range",
+              "id": "b1k",
+              "label": "1 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 94
+            },
+            {
+              "kind": "range",
+              "id": "b2k",
+              "label": "2 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 95
+            },
+            {
+              "kind": "range",
+              "id": "b4k",
+              "label": "4 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 96
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -12,
+              "max": 12,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 6
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "8-band EQ",
+          "params": [
+            {
+              "kind": "range",
+              "id": "b60",
+              "label": "60 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 91
+            },
+            {
+              "kind": "range",
+              "id": "b120",
+              "label": "120 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 92
+            },
+            {
+              "kind": "range",
+              "id": "b250",
+              "label": "250 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 93
+            },
+            {
+              "kind": "range",
+              "id": "b500",
+              "label": "500 Hz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 94
+            },
+            {
+              "kind": "range",
+              "id": "b1k",
+              "label": "1 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 95
+            },
+            {
+              "kind": "range",
+              "id": "b2k",
+              "label": "2 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 96
+            },
+            {
+              "kind": "range",
+              "id": "b4k",
+              "label": "4 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 97
+            },
+            {
+              "kind": "range",
+              "id": "b8k",
+              "label": "8 kHz",
+              "min": -15,
+              "max": 15,
+              "unit": "dB",
+              "default": 0,
+              "cc": 33
+            },
+            {
+              "kind": "range",
+              "id": "level",
+              "label": "Level",
+              "min": -12,
+              "max": 12,
+              "unit": "dB",
+              "default": 0,
+              "sysexParamIndex": 8
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synth": {
+    "id": "synth",
+    "name": "Synth",
+    "sysexOnOffField": 10,
+    "types": [
+      {
+        "id": 0,
+        "name": "Analog Synth",
+        "params": [
+          {
+            "kind": "enum",
+            "id": "wave",
+            "label": "Wave",
+            "default": 1,
+            "sysexParamIndex": 0,
+            "options": [
+              "Sine",
+              "Saw",
+              "Square",
+              "Triangle",
+              "Pulse"
+            ]
+          },
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 5,
+            "curve": "quad",
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "detune",
+            "label": "Detune",
+            "min": 0,
+            "max": 20,
+            "unit": "ct",
+            "decimals": 1,
+            "default": 5,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 68,
+            "sysexParamIndex": 4
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 5
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Strings",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 83,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 72,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "ensemble",
+            "label": "Ensemble",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 55,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Pad",
+        "params": [
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "decay",
+            "label": "Decay",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 2
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Choir",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 122,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 70,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "vowel",
+            "label": "Vowel",
+            "min": 0,
+            "max": 100,
+            "default": 20,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 60,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "name": "Brass",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 25,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "bite",
+            "label": "Bite",
+            "min": 0,
+            "max": 100,
+            "default": 60,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 70,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Organ",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 3,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 25,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "harmonics",
+            "label": "Harmonics",
+            "min": 0,
+            "max": 100,
+            "default": 60,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 85,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Flute",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 40,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 45,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "breath",
+            "label": "Breath",
+            "min": 0,
+            "max": 100,
+            "default": 35,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 70,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Lead",
+        "params": [
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "decay",
+            "label": "Decay",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 2
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Bass",
+        "params": [
+          {
+            "kind": "range",
+            "id": "attack",
+            "label": "Attack",
+            "min": 2,
+            "max": 400,
+            "unit": "ms",
+            "default": 2,
+            "curve": "quad",
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "release",
+            "label": "Release",
+            "min": 0,
+            "max": 100,
+            "default": 30,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "sub_level",
+            "label": "Sub Level",
+            "min": 0,
+            "max": 100,
+            "default": 70,
+            "sysexParamIndex": 2
+          },
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 40,
+            "sysexParamIndex": 3
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 4
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "name": "Pluck",
+        "params": [
+          {
+            "kind": "range",
+            "id": "tone",
+            "label": "Tone",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 0
+          },
+          {
+            "kind": "range",
+            "id": "decay",
+            "label": "Decay",
+            "min": 0,
+            "max": 100,
+            "default": 50,
+            "sysexParamIndex": 1
+          },
+          {
+            "kind": "range",
+            "id": "mix",
+            "label": "Mix",
+            "min": 0,
+            "max": 100,
+            "default": 100,
+            "sysexParamIndex": 2
+          }
+        ]
+      }
+    ]
+  },
+  "source": "https://lucanenni.github.io/livtra-nanocore-editor/",
+  "firmware": "1.04+"
+}
