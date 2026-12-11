@@ -6,6 +6,7 @@ from nanocore_desktop_editor import (
     NanoCoreProtocol,
     parse_chain_order_notification,
     parse_preset_page_response,
+    parse_preset_name_response,
 )
 
 
@@ -133,6 +134,79 @@ class SaveChainOrderTests(unittest.TestCase):
         self.assertEqual(
             harness.sent_message,
             (NanoCoreProtocol().save_preset(4), "Save current patch to active slot 5"),
+        )
+
+
+class RenamePresetHarness:
+    rename_preset = NanoCoreEditor.rename_preset
+
+    def __init__(self, send_result=True):
+        self.name_var = type("NameVar", (), {"get": lambda _: "New name"})()
+        self.current_slot = 2
+        self.preset_names = ["Old name"] * 128
+        self.preset_name_timeouts = {2}
+        self.protocol = NanoCoreProtocol()
+        self.send_result = send_result
+        self.dropdown_refreshed = False
+
+    def send_sysex(self, message, description):
+        return self.send_result
+
+    def refresh_preset_dropdown(self):
+        self.dropdown_refreshed = True
+
+    def log_line(self, text):
+        self.last_log = text
+
+
+class RenamePresetTests(unittest.TestCase):
+    def test_successful_rename_updates_active_slot_name_in_dropdown_data(self):
+        editor = RenamePresetHarness()
+
+        editor.rename_preset()
+
+        self.assertEqual(editor.preset_names[2], "New name")
+        self.assertNotIn(2, editor.preset_name_timeouts)
+        self.assertTrue(editor.dropdown_refreshed)
+
+    def test_failed_rename_does_not_change_cached_preset_name(self):
+        editor = RenamePresetHarness(send_result=False)
+
+        editor.rename_preset()
+
+        self.assertEqual(editor.preset_names[2], "Old name")
+        self.assertFalse(editor.dropdown_refreshed)
+
+
+class PresetNameResponseTests(unittest.TestCase):
+    def test_reads_device_name_with_marker_variant_eight(self):
+        response = bytes((
+            125, 78, 67, 113, 0, 2, 7, 0, 65, 0, 0, 64, 0, 0, 1, 0, 0,
+            60, 1, 1, 0, 2, 8, 0, 2, 16, 83, 121, 0, 110, 116, 104,
+            66, 97, 115, 0, 24, 0, 0, 0, 78, 37, 3, 64, 0, 3, 8, 0, 1,
+            4, 5, 6, 0, 7, 2, 3, 16, 30, 0, 7, 48, 7, 1, 5, 0, 3, 64,
+            42, 0, 63, 1, 51, 51, 51, 62, 2, 32, 61, 10, 55, 63, 3, 60,
+            116, 1, 83, 62,
+        ))
+
+        self.assertEqual(
+            parse_preset_name_response(response),
+            (7, 1, 0, "SynthBas"),
+        )
+
+    def test_reads_name_with_existing_marker_seven(self):
+        response = bytes((
+            125, 78, 67, 113, 0, 2, 6, 0, 65, 0, 0, 64, 0, 0, 0, 0, 0,
+            56, 1, 1, 0, 2, 7, 0, 2, 16, 67, 108, 0, 101, 97, 110, 0,
+            0, 0, 0, 24, 0, 0, 0, 78, 37, 3, 64, 0, 3, 8, 0, 1, 4, 5,
+            6, 0, 7, 2, 3, 16, 30, 0, 7, 48, 7, 1, 5, 0, 3, 64, 42, 0,
+            63, 1, 51, 51, 51, 62, 2, 32, 61, 10, 55, 63, 3, 60, 116,
+            1, 83, 62,
+        ))
+
+        self.assertEqual(
+            parse_preset_name_response(response),
+            (6, 0, 0, "Clean"),
         )
 
 

@@ -106,7 +106,8 @@ Saving writes the current live patch to the selected device slot. It is therefor
 1. Enter a name of up to eight characters.
 2. Click **RENAME ACTIVE PRESET**.
 
-Rename is sent to the active patch. Save the patch to a device slot to retain the name.
+Rename is sent to the active patch and updates its name in the preset list.
+Save the patch to a device slot to retain the name.
 
 ## Effect chain
 

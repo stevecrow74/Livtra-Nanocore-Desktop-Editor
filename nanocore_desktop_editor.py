@@ -347,12 +347,15 @@ def decode_legacy_effect_blocks(frame):
 
 def extract_preset_name(frame):
     raw = frame[1:-1]
-    marker = bytes((2, 7, 0, 2, 16))
-    marker_index = raw.find(marker)
-    if marker_index < 0:
+    markers = (bytes((2, 7, 0, 2, 16)), bytes((2, 8, 0, 2, 16)))
+    marker_indexes = [
+        index for marker in markers
+        if (index := raw.find(marker)) >= 0
+    ]
+    if not marker_indexes:
         return None
     name = []
-    name_start = marker_index + len(marker)
+    name_start = min(marker_indexes) + len(markers[0])
     for offset in range(14):
         if offset in (2, 10):
             continue
@@ -2312,6 +2315,10 @@ class NanoCoreEditor:
             messagebox.showwarning("Preset name", "Enter a preset name.")
             return
         if self.send_sysex(self.protocol.rename_preset(name), f"Rename active preset to {name[:8]}"):
+            if self.current_slot is not None:
+                self.preset_names[self.current_slot] = name[:8]
+                self.preset_name_timeouts.discard(self.current_slot)
+                self.refresh_preset_dropdown()
             self.log_line("Preset rename sent. Save the patch to a device slot to retain the name.")
 
     def toggle_theme(self):
